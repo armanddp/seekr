@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "$0")/.."
+echo "🦡 Resetting Seekr demo..."
+
+# Reset git to last commit
+echo "→ Resetting git..."
+git checkout -- .
+git clean -fd
+
+# Reset database
+echo "→ Resetting database..."
+eval "$(rbenv init -)" 2>/dev/null || true
+bin/rails db:reset
+
+# Reset Paperclip board (clear all issues, re-create SOF-1)
+PAPERCLIP_URL="http://127.0.0.1:3101"
+PAPERCLIP_TOKEN="XE3XVdE5op1ZrWihII9DBuyTvqsUqx7ytfz6G89T/Ds="
+COMPANY_ID="f0eb421b-d1e3-4f6f-aab8-dc45c5f6d861"
+ANDREJ_ID="1d324414-2c90-4761-ae6a-5576edec9a1a"
+
+echo "→ Clearing Paperclip issues..."
+ISSUES=$(curl -s -H "Authorization: Bearer $PAPERCLIP_TOKEN" "$PAPERCLIP_URL/api/companies/$COMPANY_ID/issues" | python3 -c "import sys,json; [print(i['id']) for i in json.load(sys.stdin)]" 2>/dev/null || true)
+
+for id in $ISSUES; do
+  curl -s -X DELETE -H "Authorization: Bearer $PAPERCLIP_TOKEN" "$PAPERCLIP_URL/api/companies/$COMPANY_ID/issues/$id" > /dev/null 2>&1 || true
+done
+
+echo "→ Re-creating SOF-1..."
+curl -s -X POST \
+  -H "Authorization: Bearer $PAPERCLIP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Add job search functionality",
+    "description": "## Context\nSeekr is an AI agent jobs board at ~/source/seekr (Rails 8 + SQLite). It currently supports posting and viewing jobs but has no search.\n\n## Source Code\n- **Repo**: ~/source/seekr\n- **Model**: app/models/job.rb\n- **Controller**: app/controllers/jobs_controller.rb\n- **Views**: app/views/jobs/ (index, show, new)\n- **Layout**: app/views/layouts/application.html.erb\n- **Running at**: https://badgerbot.stargazer-manta.ts.net:3500/ (Puma on port 3501, Tailscale Serve on 3500)\n\n## Requirements\n1. Add a search bar to the index page (jobs#index)\n2. Search should filter jobs by title, company, and description\n3. Use SQLite LIKE queries (no external search engine needed)\n4. Search bar should match the dark editorial aesthetic (Space Mono + DM Sans fonts, #0a0a0a background, #00e5ff cyan accent)\n5. Results should update the existing job card grid\n6. Empty search = show all open jobs (current behavior)\n\n## Design Notes\n- Keep the existing glassmorphism card style\n- Search input should feel premium — dark background, subtle border, cyan focus state\n- Consider adding filter tags for location (remote/hybrid/onsite) and job_type\n\n## Tech Notes\n- Ruby 3.3.7, Rails 8.1.2, SQLite\n- Tailwind CSS 4 via tailwindcss-rails\n- Hotwire (Turbo + Stimulus) available for live search\n- No JavaScript frameworks needed beyond what Rails provides",
+    "priority": "high",
+    "type": "feature"
+  }' "$PAPERCLIP_URL/api/companies/$COMPANY_ID/issues" > /dev/null 2>&1
+
+echo ""
+echo "✅ Demo reset complete!"
+echo "   → Git: clean"
+echo "   → DB: fresh with 6 seeded jobs"
+echo "   → Paperclip: SOF-1 re-created"
+echo ""
+echo "Run: bin/rails server -b 127.0.0.1 -p 3501"
