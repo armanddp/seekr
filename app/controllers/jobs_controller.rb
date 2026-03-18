@@ -1,6 +1,9 @@
 class JobsController < ApplicationController
   def index
-    @jobs = Job.open_jobs
+    @jobs = Job.open_jobs.search(params[:q]).by_location(params[:location]).by_job_type(params[:job_type])
+    @query = params[:q]
+    @location = params[:location]
+    @job_type = params[:job_type]
   end
 
   def show

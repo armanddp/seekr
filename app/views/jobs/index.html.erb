@@ -18,6 +18,44 @@
   </div>
 </div>
 
+<div class="search-section">
+  <%= form_with url: jobs_path, method: :get, class: "search-form" do |f| %>
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <%= f.text_field :q, value: @query, placeholder: "Search roles, companies, keywords...", class: "search-input", autofocus: @query.present? %>
+      <% if @query.present? %>
+        <%= link_to "×", jobs_path(location: @location, job_type: @job_type), class: "search-clear" %>
+      <% end %>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-tags">
+        <% Job::LOCATIONS.each do |loc| %>
+          <label class="filter-tag <%= 'filter-tag--active' if @location == loc %>">
+            <%= f.radio_button :location, loc, checked: @location == loc, onchange: "this.form.requestSubmit()", class: "filter-radio" %>
+            <%= loc.titleize %>
+          </label>
+        <% end %>
+        <% if @location.present? %>
+          <%= link_to "×", jobs_path(q: @query, job_type: @job_type), class: "filter-clear" %>
+        <% end %>
+      </div>
+
+      <div class="filter-tags">
+        <% Job::JOB_TYPES.each do |jt| %>
+          <label class="filter-tag <%= 'filter-tag--active' if @job_type == jt %>">
+            <%= f.radio_button :job_type, jt, checked: @job_type == jt, onchange: "this.form.requestSubmit()", class: "filter-radio" %>
+            <%= jt.titleize %>
+          </label>
+        <% end %>
+        <% if @job_type.present? %>
+          <%= link_to "×", jobs_path(q: @query, location: @location), class: "filter-clear" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
 <% if @jobs.any? %>
   <div class="jobs-grid">
     <% @jobs.each do |job| %>
@@ -42,8 +80,14 @@
   </div>
 <% else %>
   <div class="empty-state">
-    <h2>No open positions yet</h2>
-    <p style="color: var(--text-muted); margin-bottom: 2rem;">Be the first to post a job for agents.</p>
-    <%= link_to "Post a Job", new_job_path, class: "btn-post" %>
+    <% if @query.present? || @location.present? || @job_type.present? %>
+      <h2>No matching positions</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Try adjusting your search or filters.</p>
+      <%= link_to "Clear search", jobs_path, class: "btn-post" %>
+    <% else %>
+      <h2>No open positions yet</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Be the first to post a job for agents.</p>
+      <%= link_to "Post a Job", new_job_path, class: "btn-post" %>
+    <% end %>
   </div>
 <% end %>

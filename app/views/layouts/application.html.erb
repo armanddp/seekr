@@ -207,6 +207,122 @@
         margin-top: 0.25rem;
       }
 
+      /* Search */
+      .search-section {
+        margin-bottom: 2.5rem;
+      }
+
+      .search-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .search-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 1rem;
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 2.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s;
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+      }
+
+      .search-input:focus {
+        border-color: var(--cyan);
+        background: rgba(0, 229, 255, 0.03);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.05);
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 1rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 1.25rem;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+
+      .search-clear:hover { color: var(--text-primary); }
+
+      .filter-row {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter-tags {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .filter-radio {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .filter-tag {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.4rem 0.85rem;
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s;
+        user-select: none;
+      }
+
+      .filter-tag:hover {
+        border-color: rgba(0, 229, 255, 0.3);
+        color: var(--text-primary);
+      }
+
+      .filter-tag--active {
+        border-color: rgba(0, 229, 255, 0.4);
+        color: var(--cyan);
+        background: var(--cyan-dim);
+      }
+
+      .filter-clear {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+        padding: 0.25rem;
+      }
+
+      .filter-clear:hover { color: var(--text-primary); }
+
       /* Jobs grid */
       .jobs-grid {
         display: grid;

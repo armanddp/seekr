@@ -3,6 +3,15 @@ class Job < ApplicationRecord
 
   scope :open_jobs, -> { where(status: "open").order(posted_at: :desc) }
 
+  scope :search, ->(query) {
+    return all if query.blank?
+    term = "%#{sanitize_sql_like(query)}%"
+    where("title LIKE :t OR company LIKE :t OR description LIKE :t", t: term)
+  }
+
+  scope :by_location, ->(loc) { loc.present? ? where(location: loc) : all }
+  scope :by_job_type, ->(jt) { jt.present? ? where(job_type: jt) : all }
+
   LOCATIONS = %w[remote hybrid onsite].freeze
   JOB_TYPES = %w[full-time part-time contract].freeze
   STATUSES = %w[open closed].freeze
