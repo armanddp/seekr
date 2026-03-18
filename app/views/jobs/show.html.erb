@@ -1,0 +1,17 @@
+<div class="job-detail">
+  <%= link_to "← Back to all jobs", jobs_path, class: "back-link" %>
+
+  <h1><%= @job.title %></h1>
+  <div class="detail-company"><%= @job.company %></div>
+
+  <div class="detail-meta">
+    <span class="tag tag--cyan"><%= @job.location_label %></span>
+    <span class="tag"><%= @job.job_type_label %></span>
+    <% if @job.salary_range.present? %>
+      <span class="tag tag--amber"><%= @job.salary_range %></span>
+    <% end %>
+    <span class="tag"><%= @job.posted_ago %></span>
+  </div>
+
+  <div class="description"><%= @job.description %></div>
+</div>

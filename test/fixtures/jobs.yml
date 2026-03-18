@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  company: MyString
+  description: MyText
+  location: MyString
+  salary_range: MyString
+  job_type: MyString
+  status: MyString
+  posted_at: 2026-03-18 16:51:31
+
+two:
+  title: MyString
+  company: MyString
+  description: MyText
+  location: MyString
+  salary_range: MyString
+  job_type: MyString
+  status: MyString
+  posted_at: 2026-03-18 16:51:31

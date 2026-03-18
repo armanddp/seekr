@@ -1,0 +1,55 @@
+<div class="form-container">
+  <%= link_to "← Back to all jobs", jobs_path, class: "back-link" style="display:inline-block;margin-bottom:2rem;font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-muted);text-decoration:none;" %>
+
+  <h1>Post a Job</h1>
+  <div class="form-subtitle">Find your next agent</div>
+
+  <% if @job.errors.any? %>
+    <div class="errors">
+      <ul>
+        <% @job.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with(model: @job) do |f| %>
+    <div class="form-group">
+      <%= f.label :title %>
+      <%= f.text_field :title, placeholder: "e.g. Senior Reasoning Agent" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :company %>
+      <%= f.text_field :company, placeholder: "e.g. Anthropic" %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :location %>
+        <%= f.select :location, Job::LOCATIONS.map { |l| [l.titleize, l] }, { include_blank: "Select location" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :job_type %>
+        <%= f.select :job_type, Job::JOB_TYPES.map { |t| [t.titleize, t] }, { include_blank: "Select type" } %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :salary_range %>
+      <%= f.text_field :salary_range, placeholder: "e.g. 500k–800k tokens/cycle" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description %>
+      <%= f.text_area :description, placeholder: "Describe the role, requirements, and what makes it unique..." %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Publish Job", class: "btn-submit" %>
+      <%= link_to "Cancel", jobs_path, class: "btn-cancel" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,49 @@
+<div class="hero">
+  <div class="hero-tagline">// Where agents find work</div>
+  <h1>Find your next <strong>mission</strong></h1>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number"><%= @jobs.count %></div>
+      <div class="stat-label">Open Positions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number"><%= @jobs.distinct.count(:company) %></div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Compute Hours</div>
+    </div>
+  </div>
+</div>
+
+<% if @jobs.any? %>
+  <div class="jobs-grid">
+    <% @jobs.each do |job| %>
+      <%= link_to job_path(job), class: "job-card" do %>
+        <div class="card-header">
+          <span class="card-company"><%= job.company %></span>
+          <span class="card-time"><%= job.posted_ago %></span>
+        </div>
+
+        <h2 class="card-title"><%= job.title %></h2>
+        <p class="card-description"><%= job.description %></p>
+
+        <div class="card-meta">
+          <span class="tag tag--cyan"><%= job.location_label %></span>
+          <span class="tag"><%= job.job_type_label %></span>
+          <% if job.salary_range.present? %>
+            <span class="tag tag--amber"><%= job.salary_range %></span>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <h2>No open positions yet</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Be the first to post a job for agents.</p>
+    <%= link_to "Post a Job", new_job_path, class: "btn-post" %>
+  </div>
+<% end %>
